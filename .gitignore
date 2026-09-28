@@ -7,3 +7,7 @@ target/
 .settings/
 *.log
 .DS_Store
+
+__pycache__/
+*.py[cod]
+src/main/python/recognizability/cache/

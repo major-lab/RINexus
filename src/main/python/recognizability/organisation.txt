@@ -1,0 +1,46 @@
+recognizability/
+├── EMfold.py: General variables and functions to simulate RBP binding events
+└── SNPfold.py: General variables and functions to simulate sequence mutations
+└── cacheInit.py: Executed once to initialize cache to store mcff outputs
+└── cache_db.py: Functions used to store/retrieve mcff outputs
+└── cache/
+     ├── dotbDB.sqlite
+     └── blobs/
+└── FKBP5/
+     ├── FKBP5SNPfold.py: Script to be executed to compute recognizability scores with or without SNP simulation
+     └── wt.txt: Wild-type transcript sequence
+     └── va.txt: Mutant transcript sequence
+     └── figures/
+     └── results/
+└── FTL/
+     ├── FTLSNPfold.py: Script to be executed to compute recognizability scores with or without SNP simulation
+     └── wt.txt: Wild-type transcript sequence
+     └── va1.txt: First mutant transcript sequence
+     └── va2.txt: Second mutant transcript sequence
+     └── figures/
+     └── results/
+└── mir30c/
+     ├── mir30cSNPfold.py: Script to be executed to compute recognizability scores with or without SNP simulation
+     └── mir30cEMFold.py: Script to be executed to compute recognizability scores by simulating RBP binding
+     └── wt.txt: Wild-type transcript sequence
+     └── va.txt: Mutant transcript sequence
+     └── miR-30c-1-A52.txt: Mutant transcript sequence
+     └── figures/
+     └── results/
+└── MYC/
+     ├── MYCemFold.py: Script to be executed to compute recognizability scores by simulating RBP binding
+     └── MYC-202.txt: Transcript sequence
+     └── figures/
+     └── results/
+└── TAR/
+     ├── TARSNPfold.py: Script to be executed to compute recognizability scores with or without SNP simulation
+     └── wt.txt: Wild-type sequence
+     └── variants/: Mutant sequences
+     └── variants.py: Script to be executed to compute recognizability scores for all variants
+     └── figures/
+     └── results/
+└── TOP2A/
+     ├── TOP2AemFold.py: Script to be executed to compute recognizability scores by simulating RBP binding
+     └── TOP2A-201.txt: Transcript sequence
+     └── figures/
+     └── results/
