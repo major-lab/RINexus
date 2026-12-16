@@ -48,7 +48,7 @@ For this example, the initiation-motif lists are constructed by calling `compute
 
 - Python 3, to run the dataset scripts.
 - The accompanying `EMfold` Python module, imported by the scripts.
-- MC-Flashfold and its required runtime/dependencies, as configured by `EMfold`.
+- MC-Flashfold, used for secondary-structure ensemble generation. Verify its installation and how the shared `EMfold` module invokes it.
 
 **Release verification needed:** Exact Python version, third-party packages and versions, MC-Flashfold build/version, supported operating systems, installation instructions, and any external executables or environment variables should be documented **after inspecting `EMfold` and testing a clean installation**. These are not identifiable from the dataset script alone. Do not assume that installing the two example files is sufficient.
 
@@ -84,18 +84,25 @@ For this example, the initiation-motif lists are constructed by calling `compute
 
 Parameter semantics and the numerical units of the exploration threshold should be confirmed in the MC-Flashfold/`EMfold` documentation before using other settings.
 
-## 4. Expected results and verification
+## 4. Expected results and verification against the article
 
-The supplied script contains **analysis commands but no embedded numerical reference results**. Successful execution of the first block prints diagnostics in the following form (numbers are intentionally not invented):
+**Expected results are reported in the article and Supplementary Materials rather than duplicated in this README.** To validate a run, compare the output of the relevant dataset script with the results for the same transcript, recognition sites, and parameter settings in:
+
+- **Figure 2A–B:** the TOP2A example, including the direction of HuR/miR-548c interdependence and the distributions of recognizability changes.
+- **Supplementary Figure 4:** additional interdependence distributions and analysis settings relevant to TOP2A.
+- **Supplementary Table 1:** experiment-specific parameter settings, including exploration thresholds and RNA sequence contexts.
+- **Supplementary Table 2:** numerical recognizability results for the analyzed systems.
+
+The script's first enabled analysis block prints diagnostics in this format:
 
 ```text
 RBP -> miR: p(mean > 0) = ...    p(mean < 0) = ...
 miR -> RBP: p(mean > 0) = ...    p(mean < 0) = ...
 ```
 
-The second block prints the analogous `RBP -> miR` probabilities for the two-HuR-site analysis. Additional figures or files may be produced by functions in `EMfold` and depend on its implementation.
+These ellipses indicate output fields, **not reference values**. The second analysis block prints the corresponding HuR → miRNA diagnostics for the two-HuR-site analysis. Additional output depends on the implementation of `EMfold`.
 
-**For publication-grade reproducibility:** Add an `expected_outputs` file or a small table giving the actual numerical values from a verified execution, identify the corresponding manuscript figure/table, and state any tolerance for differences between environments. Until this is done, the example documents how to invoke the computation but is **not yet a fully validated end-to-end reproduction of a published figure**.
+When comparing results, use the same transcript, site definitions, energy thresholds, flanking contexts, and analysis settings as reported in the article. If your results differ, first check software versions and parameter settings. Because the values in the paper are the reference, this README intentionally does not maintain a second numerical result table.
 
 ## 5. Interpretation
 
@@ -110,8 +117,8 @@ Please cite the accompanying manuscript and the relevant archived code release:
 - Chasles, S. and Major, F. *RNA Conformational Ensembles Organize Molecular Recognition Opportunities*. Manuscript associated with this code.
 - [Zenodo code record, DOI: 10.5281/zenodo.23618172](https://doi.org/10.5281/zenodo.23618172).
 
-Supplementary data and system-specific numerical results are described in the manuscript's supplementary materials.
+Supplementary Data and system-specific numerical results are provided with the Nucleic Acids Research article. Refer to the relevant figures and supplementary tables when validating a dataset-specific run.
 
-## 7. Maintaining this README
+## 7. Maintenance and release checklist
 
-Before a new GitHub/Zenodo release, please verify the software dependencies and version numbers, confirm the repository file layout, run the TOP2A example in a fresh environment, and replace the verification placeholder above with measured reference output. This is especially important for independently reproducing the results cited in the manuscript.
+Before an updated GitHub or Zenodo release, verify the exact software dependencies and versions, confirm the repository layout, and test the TOP2A example from a clean environment. Keep the links to manuscript figures and supplementary tables consistent with the published article; do not duplicate numerical outputs unless a specific regression test requires a machine-readable fixture.
