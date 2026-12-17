@@ -4,8 +4,8 @@ This directory contains the Python analyses associated with the study **“RNA C
 
 The analyses use secondary-structure ensembles generated with **MC-Flashfold** to quantify (i) **recognizability**, the frequency of local RNA substructures compatible with the initiation of molecular recognition, and (ii) **interdependence**, changes in recognizability following an imposed binding-site constraint or an RNA sequence variant.
 
-**Code archive:** [Zenodo](https://doi.org/10.5281/zenodo.23618172)  
-**Development repository:** [Major Lab / RINexus](https://github.com/major-lab/RINexus/tree/main/src/main/python/recognizability)
+**Development repository:** [Major Lab / RINexus](https://github.com/major-lab/RINexus/tree/main/src/main/python/recognizability)  
+**Archived releases:** Zenodo archives GitHub releases; consult the corresponding release record for its DOI.
 
 ## 1. Organization and inputs
 
@@ -44,13 +44,25 @@ For this example, the initiation-motif lists are constructed by calling `compute
 
 ## 2. Software and environment
 
-**Required components identified from the provided example:**
+The analyses reported in the manuscript used the following software versions:
 
-- Python 3, to run the dataset scripts.
-- The accompanying `EMfold` Python module, imported by the scripts.
-- MC-Flashfold, used for secondary-structure ensemble generation. Verify its installation and how the shared `EMfold` module invokes it.
+| Component | Version | Purpose |
+| --- | --- | --- |
+| **Python** | **3.14** | Runs the dataset-specific analysis scripts and the shared `EMfold` module. |
+| **MC-Flashfold** | **37.0** | Enumerates alternative RNA secondary structures within the specified free-energy interval. |
+| `EMfold` | Accompanying repository source | Shared Python module used by the dataset scripts to run and analyze ensemble calculations. |
 
-**Release verification needed:** Exact Python version, third-party packages and versions, MC-Flashfold build/version, supported operating systems, installation instructions, and any external executables or environment variables should be documented **after inspecting `EMfold` and testing a clean installation**. These are not identifiable from the dataset script alone. Do not assume that installing the two example files is sufficient.
+**MC-Flashfold download:** https://www.major.iric.ca/software/mc-flashfold/
+
+### Setup
+
+1. Install **Python 3.14** and verify the installation with `python3 --version` (or `python --version`, depending on your environment).
+2. Download **MC-Flashfold v37.0** from the laboratory website above and install it according to the instructions for your operating system.
+3. Obtain the full RINexus source distribution, including the shared `EMfold` module, dataset-specific scripts, and RNA sequence files. The example scripts are not standalone programs.
+4. Configure the MC-Flashfold executable so the `EMfold` module can invoke it. Depending on the configuration, this may involve adding the executable to the system `PATH` or updating the executable path used by the local scripts.
+5. Check that the Python packages imported by `EMfold` and the dataset scripts are installed in the Python 3.14 environment.
+
+**Note on additional dependencies:** The complete list of third-party Python packages, platform requirements, and executable configuration should be checked against `EMfold` and the installation instructions in the current repository. This README does not claim a clean-install test or specify package versions that have not been verified.
 
 ## 3. Reproducing the TOP2A analysis
 
@@ -82,7 +94,7 @@ For this example, the initiation-motif lists are constructed by calling `compute
 - Free-energy exploration-threshold settings: `[3, 4]`.
 - Main calls: `compute_results_motif_rbps(...)` and `analyze_gain(...)`.
 
-Parameter semantics and the numerical units of the exploration threshold should be confirmed in the MC-Flashfold/`EMfold` documentation before using other settings.
+The MC-Flashfold free-energy exploration threshold `t` defines a maximum energy of **MFE + t**, with `t` expressed in **kcal/mol**. Parameter settings used for the reported analyses are provided in Supplementary Table 1.
 
 ## 4. Expected results and verification against the article
 
@@ -112,13 +124,13 @@ Binding perturbations are represented computationally by constraining occupied n
 
 ## 6. Citation and data availability
 
-Please cite the accompanying manuscript and the relevant archived code release:
+Please cite the accompanying manuscript and the archived code release corresponding to the version used:
 
 - Chasles, S. and Major, F. *RNA Conformational Ensembles Organize Molecular Recognition Opportunities*. Manuscript associated with this code.
-- [Zenodo code record, DOI: 10.5281/zenodo.23618172](https://doi.org/10.5281/zenodo.23618172).
+- For the software citation, obtain the DOI from the corresponding Zenodo release record. The DOI is intentionally not hard-coded here because release-specific DOIs change with new versions.
 
 Supplementary Data and system-specific numerical results are provided with the Nucleic Acids Research article. Refer to the relevant figures and supplementary tables when validating a dataset-specific run.
 
 ## 7. Maintenance and release checklist
 
-Before an updated GitHub or Zenodo release, verify the exact software dependencies and versions, confirm the repository layout, and test the TOP2A example from a clean environment. Keep the links to manuscript figures and supplementary tables consistent with the published article; do not duplicate numerical outputs unless a specific regression test requires a machine-readable fixture.
+Before an updated GitHub or Zenodo release, confirm the repository layout, check additional Python dependencies and their versions, and test the TOP2A example from a clean Python 3.14 / MC-Flashfold v37.0 environment. Keep the links to manuscript figures and supplementary tables consistent with the published article; do not duplicate numerical outputs unless a specific regression test requires a machine-readable fixture.
